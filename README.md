@@ -136,3 +136,25 @@ python3 -m http.server 8000
 
 `config.js`가 비어 있으면 로그인 화면의 **화면 미리보기**로 대시보드 UI(예시 데이터)를 볼 수 있습니다.
 실제 릴레이와 붙이려면 `RELAY_URL`을 `http://localhost:8000`(로컬 릴레이)으로, 커스텀 도메인이면 Google OAuth 승인 JavaScript 원본에 해당 origin을 추가하세요.
+
+---
+
+## 8. 직접 넣을 값 4개 · 무료 플랜 주의
+
+| # | 값 | 어디에 넣나 | 메모 |
+| --- | --- | --- | --- |
+| 01 | `GOOGLE_CLIENT_ID` | Render 환경변수 + 이 저장소 `config.js` | 같은 값 두 곳 (공개 값) |
+| 02 | `ALLOWED_EMAILS` | Render 환경변수 | `1seung0914@gmail.com` |
+| 03 | 대시보드 주소 | Google OAuth **승인된 JavaScript 원본** + Render `ALLOWED_ORIGINS` | `https://1seung0914-lab.github.io` |
+| 04 | Render 주소 | 이 저장소 `config.js`의 `RELAY_URL` + 뮤즈 프롬프트의 `[내 Render 주소]` | `https://<서비스>.onrender.com` |
+
+Render 환경변수 목록(필수): `RELAY_SHARED_KEY`(금고의 공용 키, 32자 이상) · `GOOGLE_CLIENT_ID` · `ALLOWED_EMAILS` · `ALLOWED_ORIGINS`.
+선택: `SESSION_SECRET` · `STATE_FILE` · `STATE_MAX_ITEMS` · `RATE_LIMIT_PER_MINUTE` · `SNAPSHOT_GIST_ID` + `GITHUB_TOKEN`(Gist 백업).
+
+**무료 플랜 주의**
+- Blueprint의 Instance Type이 **Free ($0/month)** 인지 확인 — `Starter ($7)`로 잡히면 그대로 과금됩니다.
+- 무료는 **15분 미사용 시 슬립**합니다(첫 요청이 조금 느려질 수 있음).
+- 슬립·재시작·재배포로 **`/tmp`가 비워질 수 있음** → 비공개 Gist 백업(`SNAPSHOT_GIST_ID` + `GITHUB_TOKEN`)을 켜 두세요.
+- 분업: 기획·카피·아이디어는 **메타 뮤즈**, 실행·브라우저·메일은 **피클**. 같은 일을 둘 다 시키지 마세요.
+
+**메타 뮤즈에 붙일 60초 폴링 프롬프트**는 `ai-office-relay/README.md`의 “메타 뮤즈에 붙여넣을 60초 폴링 프롬프트” 절에 원문 그대로 있습니다(`[내 Render 주소]` 한 곳만 바꿔 붙여넣기).
