@@ -7,6 +7,6 @@
 //
 // 비워 두어도 화면은 깨지지 않고, 로그인 화면에 설정 안내가 뜹니다.
 window.AI_OFFICE_CONFIG = {
-  GOOGLE_CLIENT_ID: "",
-  RELAY_URL: ""
+  GOOGLE_CLIENT_ID: "793515805555-ps35bkqha8a1qlso8n5c8autbqgiqlar.apps.googleusercontent.com",
+  RELAY_URL: "https://ai-office-relay-1nk9.onrender.com"
 };
